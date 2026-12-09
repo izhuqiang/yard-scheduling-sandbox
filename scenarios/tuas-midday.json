@@ -1,0 +1,274 @@
+{
+  "name": "新加坡大士 · 午间调度",
+  "origin": "2026-12-09T12:00:00+08:00",
+  "horizon": 360,
+  "capacity": 1,
+  "travel": 8,
+  "vehicles": [
+    {
+      "id": "T2-01",
+      "eta": 15,
+      "target": 95,
+      "location": "gate"
+    },
+    {
+      "id": "PT-01",
+      "role": "partner",
+      "eta": 50,
+      "target": 77
+    },
+    {
+      "id": "T2-02",
+      "eta": 25,
+      "target": 88,
+      "location": "service"
+    },
+    {
+      "id": "PT-02",
+      "role": "partner",
+      "eta": 40,
+      "target": 94
+    },
+    {
+      "id": "T2-03",
+      "eta": 35,
+      "target": 115,
+      "location": "service"
+    },
+    {
+      "id": "PT-03",
+      "role": "partner",
+      "eta": 68,
+      "target": 111
+    },
+    {
+      "id": "T2-04",
+      "eta": 55,
+      "target": 135,
+      "location": "gate"
+    },
+    {
+      "id": "PT-04",
+      "role": "partner",
+      "eta": 78,
+      "target": 128
+    },
+    {
+      "id": "T2-05",
+      "eta": 75,
+      "target": 165,
+      "location": "gate"
+    },
+    {
+      "id": "PT-05",
+      "role": "partner",
+      "eta": 100,
+      "target": 145
+    }
+  ],
+  "resources": [
+    {
+      "id": "S1",
+      "kind": "bay",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "bay",
+      "windows": [
+        [
+          0,
+          160
+        ],
+        [
+          190,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "M1",
+      "kind": "bay",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "交接一班",
+      "kind": "crew",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "维保一班",
+      "kind": "crew",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "交接二班",
+      "kind": "crew",
+      "windows": [
+        [
+          10,
+          200
+        ],
+        [
+          220,
+          360
+        ]
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "X01",
+      "name": "双车交接",
+      "vehicles": [
+        "T2-01",
+        "PT-01"
+      ],
+      "duration": 30,
+      "bays": [
+        "S1",
+        "S2"
+      ],
+      "crews": [
+        "交接一班",
+        "交接二班"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "例行维保",
+      "vehicles": [
+        "T2-01"
+      ],
+      "duration": 45,
+      "bays": [
+        "M1"
+      ],
+      "crews": [
+        "维保一班"
+      ],
+      "baseline_after": [
+        "X01"
+      ]
+    },
+    {
+      "id": "X02",
+      "name": "双车交接",
+      "vehicles": [
+        "T2-02",
+        "PT-02"
+      ],
+      "duration": 30,
+      "bays": [
+        "S1",
+        "S2"
+      ],
+      "crews": [
+        "交接一班",
+        "交接二班"
+      ]
+    },
+    {
+      "id": "X03",
+      "name": "双车交接",
+      "vehicles": [
+        "T2-03",
+        "PT-03"
+      ],
+      "duration": 30,
+      "bays": [
+        "S1",
+        "S2"
+      ],
+      "crews": [
+        "交接一班",
+        "交接二班"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "例行维保",
+      "vehicles": [
+        "T2-03"
+      ],
+      "duration": 45,
+      "bays": [
+        "M1"
+      ],
+      "crews": [
+        "维保一班"
+      ],
+      "baseline_after": [
+        "X03"
+      ]
+    },
+    {
+      "id": "X04",
+      "name": "双车交接",
+      "vehicles": [
+        "T2-04",
+        "PT-04"
+      ],
+      "duration": 30,
+      "bays": [
+        "S1",
+        "S2"
+      ],
+      "crews": [
+        "交接一班",
+        "交接二班"
+      ]
+    },
+    {
+      "id": "X05",
+      "name": "双车交接",
+      "vehicles": [
+        "T2-05",
+        "PT-05"
+      ],
+      "duration": 30,
+      "bays": [
+        "S1",
+        "S2"
+      ],
+      "crews": [
+        "交接一班",
+        "交接二班"
+      ]
+    }
+  ],
+  "original": [
+    {
+      "job": "X02",
+      "start": 47,
+      "bay": "S1",
+      "crew": "交接一班"
+    },
+    {
+      "job": "X04",
+      "start": 82,
+      "bay": "S2",
+      "crew": "交接二班"
+    }
+  ]
+}

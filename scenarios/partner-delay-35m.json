@@ -1,0 +1,96 @@
+{
+  "name": "合作车晚点 · 双车校验",
+  "origin": "2026-12-09T12:00:00+08:00",
+  "horizon": 360,
+  "capacity": 1,
+  "travel": 8,
+  "vehicles": [
+    {
+      "id": "T2-01",
+      "eta": 15,
+      "target": 100
+    },
+    {
+      "id": "PT-01",
+      "eta": 50,
+      "target": 100,
+      "role": "partner"
+    }
+  ],
+  "resources": [
+    {
+      "id": "S1",
+      "kind": "bay",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "M1",
+      "kind": "bay",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "交接一班",
+      "kind": "crew",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    },
+    {
+      "id": "维保一班",
+      "kind": "crew",
+      "windows": [
+        [
+          0,
+          360
+        ]
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "X01",
+      "name": "双车交接",
+      "vehicles": [
+        "T2-01",
+        "PT-01"
+      ],
+      "duration": 30,
+      "bays": [
+        "S1"
+      ],
+      "crews": [
+        "交接一班"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "例行维保",
+      "vehicles": [
+        "T2-01"
+      ],
+      "duration": 45,
+      "bays": [
+        "M1"
+      ],
+      "crews": [
+        "维保一班"
+      ],
+      "baseline_after": [
+        "X01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.10,<3
+ortools>=9.10,<10
+simpy>=4.1,<5
+sqlalchemy>=2,<3
+alembic>=1.13,<2
+pytest>=8,<10
+httpx>=0.27,<0.29
